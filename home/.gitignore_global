@@ -21,4 +21,5 @@
 .envrc
 
 # Jetski
-.jetski/*
+**/.jetski/*
+**/.jetskicli/*
