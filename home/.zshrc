@@ -44,7 +44,6 @@ $~mac)
   export M2_HOME="/opt/apache-maven-3.8.6"
 ;;
 $~linux)
-  echo "Hello Linux"
   ZSH_THEME="powerlevel10k/powerlevel10k"
 
   # make sure to run the following commands before
@@ -64,6 +63,7 @@ $~linux)
   fi
 
   alias remote-pbcopy='osc52.sh'
+  alias ollama="ollama.exe"
 ;;
 *)
   echo "Unsupported operating system"
@@ -110,9 +110,11 @@ zsh-syntax-highlighting python virtualenv)
 
 export ZSH_DISABLE_COMPFIX="true"
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
-autoload -U compinit && compinit
 
 source $ZSH/oh-my-zsh.sh
+
+# Fix invisible zsh-autosuggestions on Solarized Dark (default fg=8 matches background #002b36)
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=244'
 
 # User configuration
 # You may need to manually set your language environment
